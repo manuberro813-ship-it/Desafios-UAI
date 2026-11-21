@@ -1,0 +1,65 @@
+
+# HISTORIAL DE DESARROLLO DEL PROYECTO
+## Sistema de Gestión de Tareas
+
+A lo largo de los distintos desafíos fui desarrollando y mejorando un sistema de gestión de tareas utilizando el lenguaje de programación C. En cada etapa incorporé nuevos conocimientos y funcionalidades, intentando mejorar tanto el funcionamiento como la organización del código.
+
+## DESAFÍO 01: PRIMERA IMPLEMENTACIÓN
+
+En el primer desafío comencé a desarrollar la estructura básica del sistema de gestión de tareas.
+
+Durante esta etapa trabajé con los fundamentos de programación en C, utilizando variables, estructuras de control, funciones y vectores para almacenar información.
+
+También comencé a trabajar con estructuras (`struct`), que me permitieron agrupar los diferentes datos correspondientes a cada tarea, como su nombre, descripción, días para el vencimiento y estado.
+
+Esta primera etapa me permitió comprender cómo organizar y almacenar información dentro de un programa y establecer las bases para continuar desarrollándolo.
+
+## DESAFÍO 02: MODULARIZACIÓN Y VALIDACIONES
+
+En el segundo desafío me enfoqué en mejorar la organización del código mediante la modularización.
+
+Para lograrlo, dividí las operaciones principales del sistema en funciones independientes:
+
+- `AgregarTarea()`: permite registrar nuevas tareas.
+- `ActualizarTarea()`: permite modificar la información de tareas existentes.
+- `MostrarTareas()`: permite visualizar las tareas registradas.
+- `NombreExiste()`: permite comprobar si un nombre ya está registrado.
+
+También incorporé diferentes validaciones para evitar errores durante el ingreso de información. Entre ellas, verifiqué que los nombres no estuvieran vacíos, que no se repitieran y que los días para el vencimiento fueran mayores que cero.
+
+Otro concepto importante que trabajé durante este desafío fue el uso de parámetros, valores de retorno y punteros, comprendiendo cómo las funciones pueden recibir información y modificar datos del programa.
+
+La modularización me permitió obtener un código más ordenado, facilitar la identificación de errores y evitar repetir instrucciones innecesariamente.
+
+## DESAFÍO 03: BÚSQUEDAS, ORDENAMIENTO Y NUEVAS FUNCIONALIDADES
+
+En el tercer desafío amplié el sistema incorporando nuevas operaciones y algoritmos.
+
+En primer lugar, agregué la función `Eliminar()`, que permite buscar una tarea y quitarla del vector. Para realizar esta operación utilicé un desplazamiento de los elementos posteriores y modifiqué la cantidad de tareas registradas mediante un puntero.
+
+También incorporé el algoritmo de ordenamiento burbuja mediante la función `BurbujaDias()`, que organiza las tareas según los días restantes para su vencimiento, comparando elementos consecutivos e intercambiándolos cuando es necesario.
+
+Además, implementé dos métodos de búsqueda:
+
+- **Búsqueda secuencial:** mediante `BuscarSec()`, recorro el vector comparando los nombres de las tareas hasta encontrar una coincidencia o determinar que no existe.
+- **Búsqueda binaria:** mediante `BuscarBin()`, busco una tarea utilizando un vector previamente ordenado alfabéticamente por nombre.
+
+Para realizar la búsqueda binaria creé una copia del vector original y la ordené alfabéticamente antes de buscar. De esta manera, pude aplicar el algoritmo sin modificar el orden de las tareas almacenadas originalmente.
+
+Durante esta etapa también trabajé con la eficiencia de los algoritmos, comprendiendo que la búsqueda secuencial tiene una complejidad O(n), la búsqueda binaria O(log n) y el ordenamiento burbuja O(n²).
+
+## ORGANIZACIÓN Y DOCUMENTACIÓN DEL PROYECTO
+
+A medida que avancé, también trabajé en la organización del proyecto mediante Git y GitHub.
+
+Creé un repositorio para almacenar el código fuente y fui incorporando documentación para explicar el funcionamiento del sistema.
+
+Entre los materiales desarrollados se encuentran:
+
+- `README.md` con la descripción y las instrucciones de uso.
+- Pseudocódigo de las funciones principales.
+- Diagramas de flujo para representar los procesos.
+- Informe explicativo sobre las decisiones de programación.
+- Historial de commits para registrar los cambios realizados.
+
+Esta parte del trabajo me permitió comprender la importancia de documentar un proyecto y mantener un registro organizado de sus modificaciones.
