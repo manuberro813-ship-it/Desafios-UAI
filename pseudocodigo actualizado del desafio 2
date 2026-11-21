@@ -1,0 +1,211 @@
+# Desafío 02: Diseño modular del sistema de gestión de tareas
+
+## 1. Pseudocódigo
+
+### Programa principal
+
+```text
+INICIO
+
+    Crear vector de tareas
+    cantidad = 0
+
+    REPETIR
+        Mostrar menú:
+            1. Agregar tarea
+            2. Actualizar tarea
+            3. Mostrar tareas
+            4. Salir
+
+        Leer opción
+
+        SEGÚN opción HACER
+
+            CASO 1:
+                AgregarTarea(vector, cantidad)
+
+            CASO 2:
+                ActualizarTarea(vector, cantidad)
+
+            CASO 3:
+                MostrarTareas(vector, cantidad)
+
+            CASO 4:
+                Mostrar "Saliendo del programa"
+
+            OTRO CASO:
+                Mostrar "Opción incorrecta"
+
+        FIN SEGÚN
+
+    HASTA QUE opción = 4
+
+FIN
+```
+
+### Función AgregarTarea()
+
+```text
+FUNCIÓN AgregarTarea(vector, cantidad)
+
+    SI cantidad = MAX ENTONCES
+        Mostrar "Vector lleno"
+        RETORNAR 0
+    FIN SI
+
+    Solicitar nombre
+
+    SI nombre está vacío ENTONCES
+        Mostrar "Error: nombre vacío"
+        RETORNAR 0
+    FIN SI
+
+    SI NombreExiste(vector, cantidad, nombre) = 1 ENTONCES
+        Mostrar "Error: el nombre ya existe"
+        RETORNAR 0
+    FIN SI
+
+    Solicitar descripción
+    Solicitar días para el vencimiento
+
+    SI días <= 0 ENTONCES
+        Mostrar "Error: los días deben ser mayores que cero"
+        RETORNAR 0
+    FIN SI
+
+    Guardar nombre, descripción y días en el vector
+    Asignar estado = "Pendiente"
+
+    cantidad = cantidad + 1
+
+    Mostrar "Tarea agregada correctamente"
+
+    RETORNAR 1
+
+FIN FUNCIÓN
+```
+
+### Función ActualizarTarea()
+
+```text
+FUNCIÓN ActualizarTarea(vector, cantidad)
+
+    SI cantidad = 0 ENTONCES
+        Mostrar "No hay tareas registradas"
+        RETORNAR 0
+    FIN SI
+
+    Solicitar nombre de la tarea
+
+    Buscar la tarea en el vector
+
+    SI no se encuentra ENTONCES
+        Mostrar "Tarea no encontrada"
+        RETORNAR 0
+    FIN SI
+
+    Mostrar opciones:
+        1. Modificar descripción
+        2. Modificar días
+        3. Modificar estado
+
+    Leer opción
+
+    SEGÚN opción HACER
+
+        CASO 1:
+            Solicitar nueva descripción
+            Actualizar descripción
+
+        CASO 2:
+            Solicitar nuevos días
+
+            SI días <= 0 ENTONCES
+                Mostrar "Error: días inválidos"
+                RETORNAR 0
+            FIN SI
+
+            Actualizar días
+
+        CASO 3:
+            Solicitar nuevo estado
+
+            SI estado es válido ENTONCES
+                Actualizar estado
+            SINO
+                Mostrar "Estado inválido"
+                RETORNAR 0
+            FIN SI
+
+        OTRO CASO:
+            Mostrar "Opción incorrecta"
+            RETORNAR 0
+
+    FIN SEGÚN
+
+    Mostrar "Tarea actualizada correctamente"
+
+    RETORNAR 1
+
+FIN FUNCIÓN
+```
+
+### Función MostrarTareas()
+
+```text
+FUNCIÓN MostrarTareas(vector, cantidad)
+
+    SI cantidad = 0 ENTONCES
+        Mostrar "No hay tareas registradas"
+        RETORNAR
+    FIN SI
+
+    PARA i = 0 HASTA cantidad - 1 HACER
+
+        Mostrar nombre de la tarea
+        Mostrar descripción
+        Mostrar días para el vencimiento
+        Mostrar estado
+
+    FIN PARA
+
+FIN FUNCIÓN
+```
+
+### Función auxiliar NombreExiste()
+
+```text
+FUNCIÓN NombreExiste(vector, cantidad, nombre)
+
+    PARA i = 0 HASTA cantidad - 1 HACER
+
+        SI vector[i].nombre = nombre ENTONCES
+            RETORNAR 1
+        FIN SI
+
+    FIN PARA
+
+    RETORNAR 0
+
+FIN FUNCIÓN
+```
+
+## 2. Justificación de la modularización
+
+Para desarrollar el sistema de gestión de tareas decidí utilizar un diseño modular, dividiendo el programa en diferentes funciones. Esta decisión permite organizar mejor el código y separar las distintas operaciones que realiza el sistema.
+
+Cada función tiene una responsabilidad específica. `AgregarTarea()` se encarga de registrar nuevas tareas y validar sus datos; `ActualizarTarea()` permite modificar la información de una tarea existente; y `MostrarTareas()` se ocupa de visualizar las tareas registradas. También se incorporó `NombreExiste()` como función auxiliar para comprobar que no se repitan los nombres.
+
+La utilización de parámetros permite que las funciones reciban la información necesaria para trabajar. Además, los valores de retorno permiten indicar si una operación se realizó correctamente o si ocurrió algún error.
+
+Para modificar la cantidad de tareas desde las funciones se utilizan punteros, evitando tener que devolver esa variable por separado.
+
+Elegí esta organización porque permite:
+
+- Evitar repetir partes del código.
+- Facilitar la lectura y comprensión del programa.
+- Detectar y corregir errores con mayor facilidad.
+- Modificar una funcionalidad sin tener que cambiar todo el programa.
+- Reutilizar funciones cuando sea necesario.
+
+En conclusión, la modularización permitió obtener un programa más ordenado, comprensible y fácil de mantener, además de aplicar los conceptos de funciones, parámetros, valores de retorno y punteros aprendidos durante el desarrollo del desafío.
