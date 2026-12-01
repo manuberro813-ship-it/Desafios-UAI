@@ -1,0 +1,95 @@
+# Diseño de la solución - Desafío 04
+
+## 1. Punto de partida
+Se parte del código del Desafío 03 (struct `Tarea`, arreglo de 50 tareas,
+funciones Agregar, Actualizar, Eliminar, Mostrar, BurbujaDias, BuscarSec y
+BuscarBin). Se conserva la estructura y se agregan las funciones nuevas.
+"Completada" en la consigna equivale al estado "Terminada" del código.
+
+## 2. Cambios en la estructura de datos
+Se agrega el campo `int horas` a `Tarea`. Vale 0 mientras la tarea está
+pendiente y es mayor que 0 cuando está terminada.
+
+## 3. Funciones nuevas y modificadas
+| Función | Parámetros | Retorno | Responsabilidad |
+|---|---|---|---|
+| MostrarTarea | Tarea t | void | Imprimir una tarea |
+| BurbujaNombre | Tarea v[], int n | void | Ordenar una copia por nombre |
+| TotalHoras | Tarea v[], int n | int | Sumar horas de tareas terminadas |
+| CopiarTerminadas | Tarea v[], int n, Tarea destino[] | int | Copiar tareas terminadas |
+| BurbujaHoras | Tarea v[], int n | void | Ordenar por horas ascendente |
+| MostrarExtremos | Tarea v[], int n | void | Mostrar 2 menores y 2 mayores tiempos |
+| Agregar (mod.) | Tarea v[], int *n | int | Inicializar horas en 0 |
+| Actualizar (mod.) | Tarea v[], int n | int | Pedir/reiniciar horas según estado |
+| Mostrar (mod.) | Tarea v[], int n | void | Usar MostrarTarea |
+
+## 4. Decisiones de diseño
+- Se ordena una **copia** para no alterar el orden original de las tareas.
+- Se reutiliza Bubble Sort, ya conocido, en lugar de incorporar otro método.
+- Las horas se cargan al marcar la tarea como Terminada.
+- Se muestran las 2 tareas de mayor y las 2 de menor tiempo
+  (interpretación pendiente de confirmar con el docente).
+
+## 5. Validaciones nuevas
+- Las horas deben ser un entero mayor que 0.
+- Si las horas son inválidas, el estado no se modifica.
+- Sin tareas terminadas: se informa y no se calcula.
+- Con menos de 2 terminadas: se muestran las existentes.
+
+## 6. Pseudocódigo de las funciones nuevas
+
+```text
+TotalHoras(v, n)
+    total <- 0
+    PARA i <- 0 HASTA n-1
+        SI v[i].estado = "Terminada" ENTONCES
+            total <- total + v[i].horas
+    RETORNAR total
+
+CopiarTerminadas(v, n, destino)
+    m <- 0
+    PARA i <- 0 HASTA n-1
+        SI v[i].estado = "Terminada" ENTONCES
+            destino[m] <- v[i]
+            m <- m + 1
+    RETORNAR m
+
+BurbujaHoras(v, n)
+    PARA i <- 0 HASTA n-2
+        PARA j <- 0 HASTA n-2-i
+            SI v[j].horas > v[j+1].horas ENTONCES
+                intercambiar v[j] y v[j+1]
+
+MostrarExtremos(v, n)
+    m <- CopiarTerminadas(v, n, aux)
+    SI m = 0 ENTONCES
+        MOSTRAR "No hay tareas terminadas"
+        RETORNAR
+    BurbujaHoras(aux, m)
+    k <- 2
+    SI m < 2 ENTONCES k <- m
+    MOSTRAR "Menos tiempo:"
+    PARA i <- 0 HASTA k-1
+        MostrarTarea(aux[i])
+    MOSTRAR "Mas tiempo:"
+    PARA i <- m-1 HASTA m-k (hacia atras)
+        MostrarTarea(aux[i])
+```
+
+## 7. Cambio en Actualizar (opción Estado)
+```text
+SI nuevo estado = Terminada ENTONCES
+    LEER horas
+    SI horas no es numero O horas <= 0 ENTONCES
+        MOSTRAR error y RETORNAR (el estado no cambia)
+    estado <- "Terminada"
+    horas <- horas leidas
+SINO
+    estado <- "Pendiente"
+    horas <- 0
+```
+
+## 8. Menú final
+1. Agregar  2. Actualizar  3. Eliminar  4. Mostrar
+5. Ordenar por vencimiento  6. Buscar (secuencial)  7. Buscar (binaria)
+8. Máximos y mínimos de tiempo  9. Total de horas  10. Salir
